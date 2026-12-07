@@ -1,0 +1,19 @@
+{
+  "name": "Sky Track",
+  "short_name": "Sky Track",
+  "description": "Weather forecast with offline support, powered by Open-Meteo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e3a5f",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
