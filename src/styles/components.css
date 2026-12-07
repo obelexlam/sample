@@ -1,0 +1,348 @@
+/* ---- Shared card look ---- */
+
+.card,
+.details__tile,
+.banner {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.card {
+  padding: 14px 16px 16px;
+}
+
+.card__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ---- Refresh button ---- */
+
+.hero {
+  position: relative; /* anchors the refresh button to the top of the hero */
+}
+
+.refresh {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.refresh:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Offline / stale banner ---- */
+
+.banner {
+  padding: 10px 14px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banner__headline {
+  font-weight: 600;
+}
+
+.banner__detail {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---- Current weather ---- */
+
+.current {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.current__place {
+  font-size: 28px;
+  font-weight: 500;
+  padding: 0 48px; /* keeps long names clear of the refresh button */
+}
+
+.current__date {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.current__temp {
+  font-size: 96px;
+  font-weight: 200;
+  line-height: 1.05;
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+
+.current__condition {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.current__range {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+/* ---- Hourly forecast ---- */
+
+.hourly {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  margin: 0 -8px;
+  padding: 0 8px 4px;
+  scrollbar-width: none;
+}
+
+.hourly::-webkit-scrollbar {
+  display: none;
+}
+
+.hourly__item {
+  flex: 0 0 auto;
+  min-width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  scroll-snap-align: start;
+}
+
+.hourly__time {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.hourly__icon {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.hourly__rain {
+  font-size: 12px;
+  color: #bfe3ff;
+  min-height: 1em;
+}
+
+.hourly__temp {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* ---- 7-day forecast ---- */
+
+.daily {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.daily__row {
+  display: grid;
+  grid-template-columns: 52px 30px 36px 34px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.daily__row:first-child {
+  border-top: 0;
+}
+
+.daily__day {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.daily__icon {
+  font-size: 22px;
+  text-align: center;
+}
+
+.daily__rain {
+  font-size: 12px;
+  color: #bfe3ff;
+}
+
+.daily__low {
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.daily__high {
+  text-align: right;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.daily__track {
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.daily__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8ee3f5, #ffd36b);
+}
+
+/* ---- Details grid ---- */
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.details__tile {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.details__label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.details__value {
+  font-size: 26px;
+  font-weight: 400;
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 4px;
+}
+
+/* ---- Loading skeleton ---- */
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+}
+
+.skeleton {
+  border-radius: var(--radius);
+  background: var(--card);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton--hero {
+  height: 220px;
+}
+
+.skeleton--card {
+  height: 130px;
+}
+
+.skeleton--tall {
+  height: 300px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ---- Error state ---- */
+
+.error {
+  text-align: center;
+  padding: 80px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.error__icon {
+  font-size: 64px;
+}
+
+.error__title {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.error__message {
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.button {
+  margin-top: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .skeleton {
+    animation: none;
+  }
+}
