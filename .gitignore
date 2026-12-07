@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+
+# Android (added later by Capacitor)
+android/.gradle
+android/build
+android/app/build
