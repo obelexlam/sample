@@ -1,0 +1,39 @@
+/* Background colours for each weather theme.
+   App.tsx sets <html data-theme="..."> from getWeatherInfo().theme
+   (see src/utils/weatherCodes.ts). White text stays readable on all of these. */
+
+:root,
+:root[data-theme="clear-day"] {
+  --bg-top: #2b7bd8;
+  --bg-bottom: #6cb8ef;
+}
+
+:root[data-theme="clear-night"] {
+  --bg-top: #0b1a3a;
+  --bg-bottom: #27487a;
+}
+
+:root[data-theme="cloudy"] {
+  --bg-top: #4f6076;
+  --bg-bottom: #8497ad;
+}
+
+:root[data-theme="fog"] {
+  --bg-top: #657281;
+  --bg-bottom: #98a4b0;
+}
+
+:root[data-theme="rain"] {
+  --bg-top: #2f4157;
+  --bg-bottom: #5b7893;
+}
+
+:root[data-theme="snow"] {
+  --bg-top: #587a9c;
+  --bg-bottom: #a3bdd4;
+}
+
+:root[data-theme="storm"] {
+  --bg-top: #1b2030;
+  --bg-bottom: #454a68;
+}
